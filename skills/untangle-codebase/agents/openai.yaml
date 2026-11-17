@@ -1,0 +1,5 @@
+interface:
+  display_name: "Untangle Codebase"
+  short_description: "Refactor a codebase around what changes together"
+policy:
+  allow_implicit_invocation: false

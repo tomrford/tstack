@@ -1,0 +1,3 @@
+interface:
+  display_name: "Stuck"
+  short_description: "Choose an idiomatic path when implementation is unclear"
