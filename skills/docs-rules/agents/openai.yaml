@@ -1,3 +1,0 @@
-interface:
-  display_name: "Docs rules"
-  short_description: "Keep docs self-contained and avoid documenting convention"

@@ -1,3 +1,0 @@
-interface:
-  display_name: "PR authoring"
-  short_description: "Write a pull request's title and description"
