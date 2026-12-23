@@ -27,10 +27,10 @@ SHORTS
 One-of-a-kind personalized feed, according to your tastes.
 ```
 
-None of these subheadings add any value, they take up space, and they read like slop from a mile way. fight your instincts to write these; _always_ err on the side of too little copy when unsure.
+These subheadings add nothing, take up space and read like slop from a mile away. Fight the instinct to write them. When unsure, _always_ err on the side of too little copy.
 
 ### Icons over text
 
 Apply the same test to text next to buttons, links, and actions: remove descriptions that just repeat the action. Prefer a clear, familiar icon for a simple action when its meaning is evident from context.
 
-For example, a trash icon is better than a text button containing the text 'delete', and in turn does not need a nearby sentence saying it deletes an item.
+For example, when a trash icon clearly means “Delete”, use the icon alone. It doesn't need a nearby sentence saying it deletes an item.

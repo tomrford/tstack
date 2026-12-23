@@ -5,7 +5,7 @@ Tom's personal skills for testing and maintaining software projects.
 - [test-rules](./skills/test-rules/SKILL.md): decide, write and review meaningful test coverage.
 - [docs-rules](./skills/docs-rules/SKILL.md): keep repository docs independent of personal context and avoid documenting convention.
 - [feature-grounding](./skills/feature-grounding/SKILL.md): assess whether a proposed change fits the project.
-- [is-it-a-bug](./skills/is-it-a-bug/SKILL.md) checks for a real trigger and meaningful impact before reporting a bug.
+- [bug-classification](./skills/bug-classification/SKILL.md) checks the trigger, likelihood and severity of a bug to recommend a proportionate response.
 - [sloppy-copy](./skills/sloppy-copy/SKILL.md): remove redundant interface copy and let clear controls speak for themselves.
 - [pr-authoring](./skills/pr-authoring/SKILL.md): write a title and description grounded in the PR diff.
 - [lgtm](./skills/lgtm/SKILL.md): review, verify, and merge an accepted change.

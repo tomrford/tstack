@@ -1,27 +1,25 @@
 ---
 name: feature-grounding
-description: Ground a feature request, reported limitation or proposed change in the repository's purpose and contracts when deciding what belongs here.
+description: Decide whether a feature request belongs in this project and what form it should take, especially when bringing a downstream application's needs upstream.
 ---
 
 # Feature grounding
 
-Assess whether and how a request fits what this project is willing to implement and maintain.
-
-Assess the supplied request against this repository. Treat attached code as a candidate solution. Return a read-only recommendation in the conversation; leave execution to the surrounding task.
+Treat the request and any attached code as evidence of a need and one possible solution. Give a read-only recommendation in the conversation. Leave implementation to the surrounding task.
 
 ## Establish the need
 
-Separate the desired outcome and essential constraints from the proposed solution. Check reported limitations against relevant code or a focused reproduction.
+What is the caller trying to do, and where does the project fall short today? Check the reported limitation against relevant code or a focused reproduction.
 
-State the need independently of implementation, preserving material requirements and identifying decision-changing assumptions or gaps.
+Describe the outcome in terms another user of this project would recognise. Preserve the constraints that matter to the caller. Identify which ones come from that application's workflow, terminology or policies.
 
 ## Ground it in the repository
 
 Establish the project's purpose, supported uses and relevant contracts from guidance, interfaces, implementation and tests. Consult history where intent is unclear. Distinguish documented direction from inference and current behaviour.
 
-Check whether existing capabilities meet the need. Consult external examples where they help decide whether and how the capability fits the project.
+Try to meet the need through existing interfaces first. If there's a gap, decide which part this project is best placed to solve and which decisions should stay with the caller.
 
-Identify the gap, or explain how existing capabilities meet the need, with supporting repository evidence.
+For example, an application wants an importer to skip invalid rows so it can show all errors in one go. Can the caller already validate each row? If the importer stops at the first error, collecting row-level diagnostics could meet the need while preserving strict imports. The application can still decide whether to accept partial data.
 
 ## Decide what to support
 
@@ -33,6 +31,4 @@ Account for each material requirement: supported today, proposed here, addressed
 
 ## Check the outcome and recommend
 
-For a supported direction, show how it enables the original outcome and identify remaining work or choices. Use a brief example where helpful; distinguish feasible use from verified results. For rejection, explain why meeting the need would exceed or conflict with the project's remit.
-
-Return the need, repository fit and evidence, recommendation, maintenance commitments and material trade-offs. Finish when every material requirement is accounted for and the path to the outcome, reason for rejection or evidence needed to decide is clear.
+Walk the original caller through the recommendation. What would they use, what would they still have to implement, and would it solve their problem? Distinguish a plausible approach from one you've verified. If you recommend declining, explain which project goal or commitment the change would conflict with.
