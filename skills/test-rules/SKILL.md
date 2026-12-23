@@ -1,43 +1,51 @@
 ---
 name: test-rules
-description: Apply when deciding whether to add, change, remove or review automated tests or other committed checks, including runtime, integration, type-level and compile-time tests.
+description: Apply when deciding whether to add, change or remove automated tests, reviewing committed checks or resolving a conflict between an existing test and a requested change.
 ---
 
 # Test rules
 
-Tests protect agreed behaviour while leaving implementation choices replaceable. Optimise for confidence per maintained line. Apply these rules when choosing, writing and reviewing tests; they do not prescribe whether tests or code come first.
+Tests protect human decisions while leaving implementation choices replaceable. A green suite tells you which checks passed. Verify the requested outcome through the consumer's interface and be clear about anything those checks left unproven.
 
-## A test must add knowledge the code does not hold
+## Whose decision would this test preserve?
 
-- A test earns its place by protecting an agreed requirement, spec, edge-case outcome, failure behaviour or regression. It should show what consumers must be able to rely on and why.
-- How existing callers happen to use a function is not a contract. Test what was agreed, not what the code currently does.
-- The implementation is evidence of how something works, not authority for how it should work. Derive consequences of the agreed contract; do not invent new guarantees. Raise material ambiguity instead of pinning a guess in a test.
-- Decide the expected result from an independent source before running the code: a requirement, spec, worked example, real captured input or reference result.
+- Be able to trace each expectation to a decision the user made, an accepted design, a supported contract or a necessary consequence of one of those. A decision made in conversation counts. Express the promise in the test name and assertions without copying chat history into the repository.
+- Ask whether a different implementation could satisfy the same request and fail this assertion. If so, identify the independent requirement that rules it out or leave the choice open.
+- Current code, existing callers and earlier tests are evidence of behaviour. None of them alone establishes that someone chose to guarantee it. Decide expected results independently using the agreement, a worked example or a trusted reference.
+
+## When a test disagrees with the request
+
+Identify the behaviour the assertion protects and why it was expected. If the request clearly changes that behaviour, update the expectation. If the test only preserves an incidental choice, remove that constraint and keep any useful coverage. Never add a special case to production code just to satisfy the old assertion.
+
+If the original guarantee still applies, fix the regression. Ask only when a genuine conflict remains, such as an existing compatibility promise the request may unintentionally break.
 
 ## Select coverage worth maintaining
 
-- Before adding coverage, identify the agreed behaviour, a plausible consumer-visible failure, the assertion that catches it, and what existing tests would miss. Keep the smallest useful scenario.
+Prefer a few substantial lifecycle tests per module. Exercise real sequences of use, including promised failure, cancellation and recovery behaviour. Check observable results at meaningful steps so a failure shows where the promise broke. Keep independent scenarios on separate state.
+
+For example, the user requires cancelling an export to leave an existing file untouched. Start with a known file, cancel the replacement, check the original contents, then retry and check the new contents. Leave the temporary filename, cleanup calls and order of internal writes free to change.
+
+- Before adding coverage, identify a plausible consumer-visible failure and what existing tests would miss. Try changing an input or adding an assertion to an existing scenario first.
 - Additional scenarios must protect against distinct plausible failures or independently required compatibility behaviour. Different symptoms or inputs alone do not earn separate tests.
-- Validate reported effects as needed. Temporary executable reproductions can establish evidence without becoming permanent tests. A list of reported symptoms is not a required list of committed scenarios.
-- Prefer coherent lifecycle scenarios over many single-operation tests. Include promised failure, cancellation and recovery; assert effects throughout. Keep failures diagnosable and variants on independent state.
+- A bug fix can need a detailed reproduction and no new committed test. Weigh the likelihood and impact of recurrence against the cost of maintaining the whole test, including setup, fixtures and helpers. If most of the code recreates an unlikely precondition for a minor issue, use it to verify the fix and discard it.
 - Use distinguishable inputs that expose a mix-up. Exact bytes, ordering and counts are valid expectations when consumers can observe and rely on them.
-- Weigh test code, fixtures and helpers against the protection they add; trim duplication and unneeded setup. For a large input matrix, consider one property test of an independently justified invariant.
+- For a large input matrix, consider one property test of an independently justified invariant.
 - Coverage percentages and test counts are diagnostics, not targets.
 
 ## Never write these
 
 - Tests of the language, type system, compiler, runtime, standard library or a dependency. This includes types or values asserted to match the declaration they were derived from.
-- Tests that restate source: constants, enums, defaults, literals, mappings, registries, export or file existence, declaration compilation. Arithmetic on a constant is still a restatement: `5 * MINUTES_TO_SECONDS == 300` adds nothing.
+- Tests that copy constants, enums, defaults, mappings or exports from source. Arithmetic on a constant is still a restatement. If a default is promised, exercise what a consumer gets when they omit the option. For a promised type-level API, compile an independent consumer example.
 - Tests whose expected value comes from the code under test: comparing a result with itself or with the same logic, pasting the code's output into the assertion, accepting an unchecked snapshot.
 - Tests that check no behaviour: no meaningful assertion, only fixtures or mocks, only that internal calls happened, never reaching the path they claim.
 
-Low cost, documentation, API compatibility, coverage gains and protection against accidental edits do not justify these tests. Do not add or imitate them; flag existing ones for removal.
+Flag these tests for removal when reviewing coverage. Calling one a compatibility check doesn't give it an independent expectation.
 
 ## Prove each test detects a real failure
 
 After selecting the coverage worth maintaining, prove sensitivity for each new or materially changed scenario. Failure against the defect establishes sensitivity, not independent value.
 
-- Break production behaviour in a way a consumer would notice, run the test, confirm it fails for that reason, then restore and confirm it passes. For a bug fix, run against the defect and the fix.
+- For a bug fix, run against the defect and the fix. Otherwise temporarily break the behaviour locally in a way a consumer would notice, confirm the test fails for that reason, then restore and confirm it passes.
 - Changing a restated value or declaration, or failing on missing symbols, fixtures or implementation, proves no behavioural sensitivity.
 - Keep a test only if it detects a plausible production failure and adds independent protection under the selection rules above.
 - If you could not run the check, say so in the handoff; do not claim it.
@@ -46,11 +54,11 @@ After selecting the coverage worth maintaining, prove sensitivity for each new o
 
 - Call the interfaces consumers use, as they would, with real internal components working together. Prefer end-to-end and integration tests.
 - A boundary is a capability and its consumers, not a file, class or export. Exporting a helper does not make it worth its own tests.
-- Test a smaller component on its own only when the user specified its behaviour, or its failures cannot be reached or diagnosed through the boundary. Then list how it can fail first, and test those failures.
+- Default to no unit tests for internal helpers. Test a smaller component directly only if its behaviour is itself an agreed contract, or a consequential failure of an agreed guarantee is impractical to exercise through the public interface. Keep the assertion tied to that guarantee. Easier setup or diagnosis alone is insufficient.
 - Cover guarantees at their owning layer; additional layers must earn their place under the same selection rules.
-- A test that breaks under a behaviour-preserving refactor asserts implementation. Do not add it.
+- If a behaviour-preserving refactor would invalidate the expectation, the assertion is too specific.
 - Round trips and agreement between implementations prove only that relationship, not correctness.
-- If awkward combinations reveal an over-permissive interface, fix the interface instead of testing behaviour nobody needs.
+- If awkward combinations reveal an over-permissive interface, flag the design issue. Change the interface only within the agreed scope.
 
 ## Use real collaborators
 
@@ -62,10 +70,8 @@ After selecting the coverage worth maintaining, prove sensitivity for each new o
 
 ## Evolve coverage with the code
 
-- New behaviour: extend the owning scenario if it is the same coherent use; otherwise add an independent one.
-- Bug fix: the smallest test change that distinguishes the defect from the fix.
-- Refactor: setup may change; assertions and expected results may not.
-- Intentional behaviour change: update the expectations. Removed behaviour: remove its tests and test-only support.
+- During a refactor, preserve the promised outcomes. Setup and the way assertions are written can change.
+- Remove tests and test-only support for retired behaviour.
 - Review additions for redundant scenarios, fixtures, helpers and harnesses as well as coverage gaps. Recommend removal where existing coverage provides the same protection.
 - Before deleting redundant coverage, confirm the remaining tests protect the same behaviour.
-- Never delete, skip or weaken a failing test to make the suite pass. Find out whether it exposes a bug, a wrong expectation or a contract change. Fix the code, or ask.
+- Never delete, skip or weaken a test solely to get a green suite. When changing an expectation, be able to explain which decision changed or which assumption the test had invented.

@@ -1,11 +1,27 @@
 ---
 name: docs-rules
-description: Apply when deciding whether to add, change, remove or review repository documentation, including README files and agent instructions. Code-comment guidance is separate.
+description: Apply when writing, changing or reviewing code comments and repository documentation, including READMEs and agent instructions, and when finishing work described by an implementation spec.
 ---
 
 # Docs rules
 
-The repository must stand on its own. Document what a reader needs that the code and its conventions do not already tell them. Every addition creates something to read and maintain; accuracy alone does not earn it a place.
+Let the code show how the system works. Preserve the reasons a future maintainer would need to understand a decision or avoid undoing it. Every extra description of the same behaviour is another place that can go stale and mislead the next reader.
+
+## Keep local reasons beside the code
+
+Default to no comment. If a comment would explain what the next few lines do, improve the names or structure until the code says it directly.
+
+Keep a short comment when the reason belongs to a particular line or block and a reader could reasonably make the wrong change without it. For example, where an exporter creates its temporary file outside the output folder, “Write to a temporary file first” adds nothing. “The importer treats every file in the output folder as a completed export” explains why the location matters.
+
+Remove comments whose rationale no longer applies. Preserve directives used by tools, required notices and public API documentation that callers rely on.
+
+## Retire the implementation spec
+
+When finishing a change, revisit the plan or spec that guided it. Read the implementation to establish what shipped. Check it against the agreed behaviour before removing anything. An unmet requirement is still open.
+
+Delete completed instructions and descriptions that now just paraphrase functions. Keep any still-relevant rationale in the closest useful place. If a temporary spec has served its purpose and nothing else remains, remove it and clean up links to it. A one-line constraint rarely needs a new document.
+
+Keep specifications that are themselves a maintained project deliverable, such as a published protocol specification. The existence of a spec alone does not make it one.
 
 ## Keep personal context out of the repository
 
@@ -19,7 +35,7 @@ The repository must stand on its own. Document what a reader needs that the code
 - Do not document facts a reader can find where that kind of fact normally lives: versions and settings in tool configuration, scripts in the package manifest, an entrypoint in the conventional entrypoint file. Do not turn those sources into prose inventories.
 - A standard setting in its standard file needs neither an explanation of its value nor a pointer telling readers where to find it. For example, a package manager's release-age setting does not need repeating in the README.
 - Links and file pointers must resolve a real discovery problem. "The entrypoint is in main.c" adds nothing when that follows convention.
-- Document consequential departures from convention, non-obvious prerequisites, contracts and decisions that readers cannot reasonably recover from the usual sources. Keep essential setup or usage instructions focused on completing the task; do not expand them into a tour of the configuration.
+- Document consequential departures from convention, non-obvious prerequisites and decisions that readers cannot reasonably recover from the usual sources. Keep essential setup or usage instructions focused on completing the task.
 
 ## Make the smallest necessary change
 
