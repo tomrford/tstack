@@ -15,7 +15,7 @@ If needed, open a PR from the pushed branch and mark it ready for review. Use `p
 
 ## Get an independent review
 
-Require a fresh-context subagent review. Give the reviewer the agreed intent, constraints, base and head. Let it reach its own conclusions about the change. Ask it to look for missed requirements, consequential edge cases and regressions, and to exercise relevant behaviour where practical.
+Require an independent review by a subagent with fresh context. Use `delegation` to brief the reviewer on the agreed intent, constraints, base and head. Ask whether the change meets the requirements and whether it introduces any material regressions. Share specific suspicions separately when asking for a targeted investigation.
 
 Review the candidate against the project's verification guidance. Use its verification skill where available. Reuse evidence that still applies to the candidate and environment. Check that the change delivers the intended outcome and preserves affected existing behaviour.
 
