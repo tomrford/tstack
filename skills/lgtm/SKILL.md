@@ -1,36 +1,44 @@
 ---
 name: lgtm
-description: Take an agreed candidate from a pushed branch or draft PR through fresh independent scrutiny and review-bot feedback, if present, to merge. Use when the user hands off an accepted change with LGTM; an explicit ready-to-merge request stops before merging.
+description: Use when the user hands off an agreed branch or PR with LGTM to finish review, resolve bugs and merge. A request to get it ready to merge stops at readiness.
 ---
 
 # LGTM
 
-The user has seen the high-level result or agreed the intended change. Finish the review and verification loop, then merge when all criteria pass. Invoking this workflow authorises opening or updating the candidate's PR, requesting review, addressing findings and merging. An explicit instruction such as "`lgtm`, take it to ready to merge" stops at readiness.
+Take the agreed change through review, verification and merge. Handle in-scope fixes, pushes and follow-up reviews without asking the user to approve each pass. Preserve the agreed design, high-level implementation approach and expected behaviour.
 
-## Establish the candidate
+## Establish what's agreed
 
-Read the agreed scope, repository instructions, current diff and existing verification evidence. Identify the PR's head and base, required checks and relevant project verification recipes. Open a PR from the pushed branch if needed and mark it ready for review. Write its title and body with the `pr-authoring` skill, and keep them current as the candidate changes.
+Identify the candidate, target branch and current HEAD. Make sure you're familiar with the full diff, the repository's requirements and the decisions behind the change. Pay particular attention to what the user expects to land.
 
-Use prior testing and verification where it still describes the candidate's contents and environment. This is the final confidence pass on an understood change; choose further scrutiny around its remaining risks.
+If needed, open a PR from the pushed branch and mark it ready for review. Use `pr-authoring` to keep the title, description and size table current.
 
-## Review and iterate
+## Get an independent review
 
-Require a fresh-context independent subagent pass and, if a review bot is present, a completed, clean bot pass against the current HEAD. Give the subagent the agreed intent and candidate, leaving it to reach its own conclusions:
+Require a fresh-context subagent review. Give the reviewer the agreed intent, constraints, base and head. Let it reach its own conclusions about the change. Ask it to look for missed requirements, consequential edge cases and regressions, and to exercise relevant behaviour where practical.
 
-- For a small diff, ask it to read the diff and check correctness and fit with the agreed intent.
-- For larger work, ask for a high-level pass through the change and existing evidence, focusing on assumptions and consequential paths.
-- Where meaningful project verification exists, ask it to exercise the relevant behaviour. Delegating a routine test command alone does not provide independent scrutiny.
+Review the candidate against the project's verification guidance. Use its verification skill where available. Reuse evidence that still applies to the candidate and environment. Check that the change delivers the intended outcome and preserves affected existing behaviour.
 
-Triage findings against the code and intended behaviour. Correct issues within the agreed shape, push, and repeat affected review and verification. Explain disproven findings on their review threads and resolve addressed threads. A running review or absence of comments is not a clean pass.
+If the project uses a review bot, confirm it completed its review of the current HEAD. An empty comment thread alone proves nothing.
 
-**If a finding requires changing the agreed design, approach, scope or expected behaviour, stop this workflow and return for reassessment.** Explain the finding, its implications and the proposed decision. Resume only after the user agrees the revised candidate.
+## Classify findings and iterate
 
-After a push, rebase or base change, reassess which evidence remains valid. If a review bot is present, obtain a clean pass on the new HEAD. Refresh independent scrutiny and verification where their assumptions or tested contents changed. Report unmet gates precisely; leave the candidate unmerged while they remain unmet.
+Apply `bug-classification` to suspected defects from your own checks, the independent reviewer, bots and PR discussions. Establish the trigger, effect, likelihood and severity before deciding what warrants a change.
+
+- Fix material defects within the agreed design. Choose a proportionate fix, verify it, push and follow up on the relevant threads.
+- Explain disproven findings on their threads and resolve addressed feedback. Leave optional polish, speculative hardening and unrelated improvements out of the PR.
+- Investigate uncertainty that could affect the merge decision. An unverified assumption about a serious failure deserves a focused check.
+
+After a push, rebase or base change, repeat affected checks. If a fix changes an assumption or introduces a new risk, get a fresh independent review focused on that change. Refresh the bot review on a new HEAD.
+
+## When to stop and ask
+
+Stop before making a fix that would change the agreed scope, high-level approach or expected behaviour. For example, if a new import path loses data, fix it within the agreed design. If the only safe option you can find is to remove support for a format the user expected to ship, bring that decision back.
+
+Also stop if a material risk remains unresolved or a required check or review is blocked after reasonable attempts to resolve it. Leave the PR open. Explain the blocker, what it means for the intended result and your recommendation.
 
 ## Finish
 
-Immediately before merging, confirm the head and base still match the assessed candidate, required checks pass, review feedback is handled, relevant verification passes and the repository permits merging.
+Immediately before merging, confirm the assessed head and base still match, the agreed behaviour is verified, required checks and reviews have passed, and no material defects or blocking feedback remain. Further suggestions for polish don't justify another review cycle.
 
-Post one short PR comment identifying HEAD and the completed independent, verification and repository checks, including the bot result if present. Edit that comment if the candidate changes.
-
-In ready-only mode, post the comment and report readiness, leaving the PR open. Otherwise merge using repository preferences, confirm the merged state and relevant post-merge checks, and report the PR, merged revision and any remaining failure. Branch and worktree cleanup are outside this workflow.
+If the user asked for readiness only, report readiness and leave the PR open. Otherwise merge using repository preferences, confirm the merged revision and check relevant post-merge results. Report the outcome to the user. Skip the PR summary comment and leave branch and worktree cleanup outside this workflow.
