@@ -7,13 +7,10 @@ Tom's personal skills for testing and maintaining software projects.
 - [feature-grounding](./skills/feature-grounding/SKILL.md): assess whether a proposed change fits the project.
 - [is-it-a-bug](./skills/is-it-a-bug/SKILL.md) checks for a real trigger and meaningful impact before reporting a bug.
 - [sloppy-copy](./skills/sloppy-copy/SKILL.md): remove redundant interface copy and let clear controls speak for themselves.
-- [work-summary](./skills/work-summary/SKILL.md): brief a reader on a change or stretch of work.
-- [pr-authoring](./skills/pr-authoring/SKILL.md): write a PR title and description from a work summary.
+- [pr-authoring](./skills/pr-authoring/SKILL.md): write a title and description grounded in the PR diff.
 - [lgtm](./skills/lgtm/SKILL.md): review, verify, and merge an accepted change.
 - [create-verification-skill](./skills/create-verification-skill/SKILL.md): build a project-specific verification skill and feature map.
 - [maintain-verification-skill](./skills/maintain-verification-skill/SKILL.md): keep that verification skill aligned with the real app.
-- [responding](./skills/responding/SKILL.md) summarises the outcome and any open decisions.
-- [stuck](./skills/stuck/SKILL.md) helps choose an implementation when the behaviour is clear.
 
 ## Install and update
 
