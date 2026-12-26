@@ -15,6 +15,12 @@ Keep a short comment when the reason belongs to a particular line or block and a
 
 Remove comments whose rationale no longer applies. Preserve directives used by tools, required notices and public API documentation that callers rely on.
 
+## Let Git keep the history
+
+Keep repository documents authoritative for the current state of the project. Update plans and specifications in place as decisions change. Remove superseded requirements and completed TODOs instead of annotating them with what replaced them or how they were implemented.
+
+Git records what changed. Preserve why a decision was made when that reasoning still matters to someone working with the current design.
+
 ## Retire the implementation spec
 
 When finishing a change, revisit the plan or spec that guided it. Read the implementation to establish what shipped. Check it against the agreed behaviour before removing anything. An unmet requirement is still open.
