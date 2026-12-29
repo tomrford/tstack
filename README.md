@@ -12,6 +12,7 @@ Tom's personal skills for testing and maintaining software projects.
 - [delegation](./skills/delegation/SKILL.md) helps brief other agents and preserve independent judgement.
 - [lgtm](./skills/lgtm/SKILL.md): review, verify, and merge an accepted change.
 - [reflection](./skills/reflection/SKILL.md) compares substantial work with the agreed plan and shares what the agent learned in the final reply.
+- [socratic-tutor](./skills/socratic-tutor/SKILL.md) teaches a topic through guided questions, spaced review and a final assessment.
 - [create-verification-skill](./skills/create-verification-skill/SKILL.md): build a project-specific verification skill and feature map.
 - [maintain-verification-skill](./skills/maintain-verification-skill/SKILL.md): keep that verification skill aligned with the real app.
 
